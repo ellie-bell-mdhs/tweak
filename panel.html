@@ -1,0 +1,803 @@
+<!-- TWEAK:START · injected by .claude/skills/tweak · safe to remove between markers -->
+<div id="tweak-ui">
+<style id="tweak-styles">
+#tweak-ui {
+  --tw-ink: #161616;
+  --tw-paper: #f7f5f0;
+  --tw-orange: #e2672e;
+  --tw-mute: #6d6a64;
+  --tw-rule: #bdb9b1;
+  --tw-mono: 'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  --tw-sans: 'Outfit', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+#tweak-ui, #tweak-ui * { box-sizing: border-box; }
+#tweak-ui button { font-family: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; color: inherit; background: none; border: 0; border-radius: 0; margin: 0; padding: 0; box-shadow: none; cursor: pointer; text-transform: none; letter-spacing: inherit; width: auto; height: auto; min-width: 0; }
+#tweak-ui .tweak-panel {
+  position: fixed; top: 24px; right: 28px; z-index: 2147483000;
+  width: 300px; max-height: calc(100vh - 48px);
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(212,210,205,.95) 0%, rgba(247,245,240,.97) 34%, var(--tw-paper) 100%);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 2px solid var(--tw-ink);
+  box-shadow: 8px 8px 0 var(--tw-orange);
+  color: var(--tw-ink); font: 400 11px/1.35 var(--tw-mono); text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+#tweak-ui .tweak-panel[hidden] { display: none; }
+#tweak-ui .tw-scroll { overflow-y: auto; padding: 14px 18px 10px; scrollbar-width: thin; scrollbar-color: #9a968e transparent; }
+#tweak-ui .tw-head { display: flex; align-items: center; justify-content: space-between; cursor: move; user-select: none; }
+#tweak-ui .tw-brand { color: var(--tw-orange); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+#tweak-ui .tw-close { width: 22px; height: 22px; display: grid; place-items: center; font-size: 16px; line-height: 1; color: var(--tw-ink); }
+#tweak-ui .tw-close:hover { color: var(--tw-orange); }
+#tweak-ui .tw-target { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--tw-ink); }
+#tweak-ui .tw-badge { flex: none; margin-top: 2px; padding: 3px 6px; border: 1px solid var(--tw-orange); color: var(--tw-orange); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+#tweak-ui .tw-title { font: 500 15px/1.35 var(--tw-sans); color: var(--tw-ink); word-break: break-word; }
+#tweak-ui .tw-sec { margin-top: 6px; }
+#tweak-ui .tw-sec-head { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 0 6px; border-bottom: 1px solid var(--tw-rule) !important; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; }
+#tweak-ui .tw-caret { color: var(--tw-orange); font-size: 10px; transition: transform .2s; }
+#tweak-ui .tw-sec.closed .tw-caret { transform: rotate(-90deg); }
+#tweak-ui .tw-sec.closed .tw-rows { display: none; }
+#tweak-ui .tw-row { margin: 13px 0 0; }
+#tweak-ui .tw-row-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 7px; }
+#tweak-ui .tw-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #2c2b29; }
+#tweak-ui .tw-label.dirty::before { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 7px 1px 0; background: var(--tw-orange); vertical-align: middle; }
+#tweak-ui .tw-val { color: var(--tw-orange); font-size: 10.5px; font-variant-numeric: tabular-nums; cursor: pointer; user-select: none; }
+#tweak-ui .tw-val:hover { text-decoration: underline; }
+#tweak-ui input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 16px; margin: 0; background: transparent; cursor: pointer; }
+#tweak-ui input[type="range"]::-webkit-slider-runnable-track { height: 7px; border: 1.5px solid var(--tw-ink); background: linear-gradient(90deg, var(--tw-orange) 0, var(--tw-orange) var(--fill, 50%), #fff var(--fill, 50%)); }
+#tweak-ui input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -5px; background: var(--tw-orange); border: 1.5px solid var(--tw-ink); border-radius: 0; }
+#tweak-ui input[type="range"]::-moz-range-track { height: 4px; border: 1.5px solid var(--tw-ink); background: #fff; }
+#tweak-ui input[type="range"]::-moz-range-progress { height: 4px; background: var(--tw-orange); }
+#tweak-ui input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; background: var(--tw-orange); border: 1.5px solid var(--tw-ink); border-radius: 0; }
+#tweak-ui .tw-color { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; }
+#tweak-ui input[type="color"] { width: 38px; height: 20px; padding: 0; border: 1.5px solid var(--tw-ink); background: #fff; cursor: pointer; }
+#tweak-ui .tw-foot { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #8f8b84; }
+#tweak-ui .tw-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+#tweak-ui .tw-btn { padding: 10px 2px !important; border: 1.5px solid var(--tw-ink) !important; background: #fff !important; box-shadow: 3px 3px 0 var(--tw-ink); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; text-align: center; line-height: 1.2; transition: transform .08s, box-shadow .08s; }
+#tweak-ui .tw-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--tw-ink); }
+#tweak-ui .tw-btn.tw-edit { color: var(--tw-orange); }
+#tweak-ui .tw-btn.on { background: var(--tw-orange) !important; color: #fff !important; }
+#tweak-ui .tw-hints { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 12px; color: var(--tw-mute); font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; }
+#tweak-ui .tw-hints kbd { display: inline-block; min-width: 13px; padding: 0 3px; margin-right: 3px; border: 1px solid #9a968e; font: inherit; text-align: center; color: var(--tw-ink); }
+#tweak-ui .tw-tab { position: fixed; right: 0; top: 40%; z-index: 2147483000; padding: 12px 7px !important; background: var(--tw-orange) !important; color: #fff !important; border: 2px solid var(--tw-ink) !important; border-right: 0 !important; font: 400 10px/1 var(--tw-mono) !important; letter-spacing: .2em !important; writing-mode: vertical-rl; }
+#tweak-ui .tw-tab[hidden] { display: none; }
+#tweak-ui .tw-box { position: fixed; z-index: 2147482990; pointer-events: none; display: none; }
+#tweak-ui .tw-hover { outline: 1.5px dashed var(--tw-orange); outline-offset: 1px; }
+#tweak-ui .tw-hover.rm { outline-color: #d12b2b; background: rgba(209,43,43,.10); }
+#tweak-ui .tw-sel { outline: 2px solid var(--tw-orange); }
+#tweak-ui .tw-tag { position: fixed; z-index: 2147482995; display: none; padding: 2px 6px; background: var(--tw-orange); color: #fff; font: 400 9.5px/1.4 var(--tw-mono); letter-spacing: .06em; pointer-events: none; white-space: nowrap; }
+#tweak-ui .tw-tools { position: fixed; z-index: 2147482995; display: none; gap: 0; background: var(--tw-ink); border: 1.5px solid var(--tw-ink); box-shadow: 3px 3px 0 var(--tw-orange); }
+#tweak-ui .tw-tools button { padding: 4px 8px !important; color: #fff !important; font: 400 10px/1.3 var(--tw-mono) !important; letter-spacing: .06em; }
+#tweak-ui .tw-tools button:hover { background: var(--tw-orange) !important; }
+#tweak-ui .tw-handle { position: fixed; z-index: 2147482996; display: none; width: 11px; height: 11px; background: var(--tw-orange); border: 1.5px solid var(--tw-ink); cursor: nwse-resize; }
+#tweak-ui .tw-banner { position: fixed; left: 20px; bottom: 20px; z-index: 2147483000; display: none; padding: 8px 12px; background: var(--tw-ink); color: #fff; border: 1.5px solid var(--tw-ink); box-shadow: 4px 4px 0 var(--tw-orange); font: 400 10px/1.4 var(--tw-mono); letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+#tweak-ui .tw-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2147483001; padding: 8px 12px; background: var(--tw-paper); color: var(--tw-ink); border: 1.5px solid var(--tw-ink); box-shadow: 3px 3px 0 var(--tw-orange); font: 400 10px/1.3 var(--tw-mono); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .18s; pointer-events: none; }
+#tweak-bake-modal { position: fixed; inset: 0; z-index: 2147483002; display: none; align-items: center; justify-content: center; padding: 32px; background: rgba(0,0,0,.55); }
+#tweak-bake-modal.show { display: flex; }
+#tweak-ui .tw-modal { width: 100%; max-width: 640px; max-height: 88vh; overflow: auto; padding: 22px; background: var(--tw-paper); border: 2px solid var(--tw-ink); box-shadow: 8px 8px 0 var(--tw-orange); color: var(--tw-ink); font: 400 12px/1.5 var(--tw-mono); }
+#tweak-ui .tw-modal h2 { margin: 0 0 6px; font: 600 18px/1.3 var(--tw-sans); }
+#tweak-ui .tw-modal p { margin: 0 0 12px; color: var(--tw-mute); }
+#tweak-ui .tw-modal pre { margin: 0 0 14px; padding: 12px; max-height: 50vh; overflow: auto; background: #fff; border: 1.5px solid var(--tw-ink); font: 400 11px/1.5 var(--tw-mono); white-space: pre; user-select: all; }
+#tweak-ui .tw-modal .tw-btns { grid-template-columns: repeat(3, 1fr); }
+@media print { #tweak-ui { display: none !important; } }
+</style>
+<style id="tweak-mode-style"></style>
+
+<button class="tw-tab" id="tweak-tab" hidden title="Open tweak panel (T)">TWEAK</button>
+
+<aside class="tweak-panel" id="tweak-panel" data-tweak-level="light" aria-label="Tweak panel">
+  <div class="tw-scroll" id="tweak-scroll">
+    <div class="tw-head" id="tweak-head">
+      <span class="tw-brand">Tweak</span>
+      <button class="tw-close" id="tweak-close" title="Hide panel (T)" aria-label="Hide panel">&times;</button>
+    </div>
+    <div class="tw-target"><span class="tw-badge" id="tweak-badge">Page</span><span class="tw-title" id="tweak-title"></span></div>
+    <div id="tweak-rows"></div>
+    <div class="tw-foot">
+      <div class="tw-btns">
+        <button class="tw-btn tw-edit" id="tweak-edit" title="Edit mode (E)">Edit</button>
+        <button class="tw-btn" id="tweak-remove" title="Remove mode (X)">Remove</button>
+        <button class="tw-btn" id="tweak-reset" title="Reset everything (R)">Reset</button>
+        <button class="tw-btn" id="tweak-copy" title="Copy all changes (C)">Copy all</button>
+      </div>
+      <div class="tw-hints"><span><kbd>T</kbd>toggle</span><span><kbd>E</kbd>edit</span><span><kbd>X</kbd>remove</span><span><kbd>R</kbd>reset</span><span><kbd>C</kbd>copy</span><span><kbd>B</kbd>bake</span></div>
+    </div>
+  </div>
+</aside>
+
+<div class="tw-box tw-hover" id="tw-hover"></div>
+<div class="tw-box tw-sel" id="tw-sel"></div>
+<div class="tw-tag" id="tw-tag"></div>
+<div class="tw-tools" id="tw-tools">
+  <button data-act="parent" title="Select parent (P)">&uarr; parent</button>
+  <button data-act="text" title="Edit text (double-click)">&#9998; text</button>
+  <button data-act="remove" title="Remove (Delete)">&#10005;</button>
+  <button data-act="revert" title="Undo changes to this element">&#8634;</button>
+</div>
+<div class="tw-handle" id="tw-handle" title="Drag to resize"></div>
+<div class="tw-banner" id="tw-banner"></div>
+<div class="tw-toast" id="tweak-toast"></div>
+
+<div id="tweak-bake-modal" role="dialog" aria-label="Bake tweak values">
+  <div class="tw-modal">
+    <h2>Bake your changes</h2>
+    <p id="tweak-bake-summary">Copy this and paste it back to Claude. Claude writes it into the source and removes the panel.</p>
+    <pre id="tweak-bake-json"></pre>
+    <div class="tw-btns">
+      <button class="tw-btn tw-edit" id="tweak-bake-copy">Copy</button>
+      <button class="tw-btn" id="tweak-bake-download">Download HTML</button>
+      <button class="tw-btn" id="tweak-bake-cancel">Close</button>
+    </div>
+  </div>
+</div>
+
+<script id="tweak-script">
+(function () {
+  'use strict';
+  if (window.__tweakLoaded) return;
+  window.__tweakLoaded = true;
+
+  var UI = document.getElementById('tweak-ui');
+  var $ = function (id) { return document.getElementById(id); };
+  var inUI = function (el) { return !!(el && el.closest && el.closest('#tweak-ui')); };
+  var num = function (v) { var n = parseFloat(v); return isFinite(n) ? n : 0; };
+  var GLOW_DEFAULT = '#314c9a';
+
+  /* ---------- inline-style helpers: remember what was there, restore it exactly ---------- */
+  function keep(el, props) {
+    var o = {};
+    props.forEach(function (p) { o[p] = { v: el.style.getPropertyValue(p), p: el.style.getPropertyPriority(p) }; });
+    return o;
+  }
+  function restore(el, prop, k) {
+    if (!k || !k.v) el.style.removeProperty(prop); else el.style.setProperty(prop, k.v, k.p);
+  }
+  function setImp(el, prop, val) { el.style.setProperty(prop, val, 'important'); }
+
+  /* ---------- targets: page, or the visible slide in a scroll-snap deck ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var isPerSlide = slides.length >= 2 && (
+    getComputedStyle(document.documentElement).scrollSnapType !== 'none' ||
+    getComputedStyle(document.body).scrollSnapType !== 'none' ||
+    slides.some(function (s) { return getComputedStyle(s).scrollSnapAlign !== 'none'; }));
+  var activeIdx = 0;
+  function key() { return isPerSlide ? 'slide:' + activeIdx : 'page'; }
+  function rootEl() { return isPerSlide ? slides[activeIdx] : document.body; }
+
+  /* ---------- scan: classify the page once per target ---------- */
+  var BTN = 'button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i], a[class*="button" i]';
+  var NUMERIC = /^[\s$€£¥+−–-]*\d[\d.,\s]*(%|k|m|b|x|×|\+)?\s*$/i;
+  function leafish(el) {
+    if (!el.textContent || !el.textContent.trim()) return false;
+    for (var i = 0; i < el.children.length; i++) {
+      if (!/^(B|I|EM|STRONG|SPAN|A|SMALL|SUP|SUB|BR|CODE|MARK|U|S|ABBR|TIME)$/.test(el.children[i].tagName)) return false;
+    }
+    return true;
+  }
+  function fontCat(el, cs) {
+    var fs = num(cs.fontSize);
+    var text = (el.textContent || '').trim();
+    if (el.matches('blockquote, q, [class*="quote" i], [class*="statement" i], [class*="testimonial" i]')) return 'quote';
+    if (el.matches('summary, dt, [class*="faq" i] :is(h2,h3,h4,h5,button,summary,dt), [class*="question" i]')) return 'faq';
+    if (text && el.matches(BTN)) return 'button';
+    if (el.closest('footer') && el.matches('[class*="brand" i], [class*="logo" i], footer > strong, footer > b')) return 'brand';
+    if (el.children.length === 0 && fs >= 14 && NUMERIC.test(text)) return 'stat';
+    if (el.matches('h1, .display, .hero-title, .title-display')) return 'h1';
+    if (el.matches('h2')) return 'h2';
+    if (el.matches('h3, h4')) return 'h3';
+    if (!el.closest(BTN) && (el.matches('small, label, figcaption, [class*="eyebrow" i], [class*="caption" i]') || (leafish(el) && fs > 0 && fs <= 13))) return 'label';
+    if (el.matches('p, li, dd, td, th')) return 'body';
+    return null;
+  }
+  function scan(root) {
+    var st = { font: [], pad: [], gap: [], margin: [], visual: [], glow: [], radius: [], width: [], bg: [], spin: 0, counts: {} };
+    var all = root.querySelectorAll('*');
+    var vw = window.innerWidth;
+    for (var i = 0, n = 0; i < all.length && n < 6000; i++) {
+      var el = all[i];
+      if (inUI(el)) continue;
+      var tag = el.tagName;
+      if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|LINK|META|HEAD|TITLE|BR)$/.test(tag)) continue;
+      if (el instanceof SVGElement && !(el instanceof SVGSVGElement)) continue;
+      n++;
+      var cs = getComputedStyle(el);
+      var cat = fontCat(el, cs);
+      if (cat) {
+        var f = { el: el, cat: cat, fs: num(cs.fontSize), k: keep(el, ['font-size', 'padding']) };
+        if (cat === 'button') f.p = [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(num);
+        st.font.push(f);
+        st.counts[cat] = (st.counts[cat] || 0) + 1;
+      }
+      var pt = num(cs.paddingTop), pr = num(cs.paddingRight), pb = num(cs.paddingBottom), pl = num(cs.paddingLeft);
+      if (pt + pr + pb + pl > 0 && cat !== 'button') {
+        var r = el.getBoundingClientRect();
+        if (el.matches('section, header, footer, main, article, aside, [class*="section" i], [class*="hero" i], [class*="container" i]') ||
+            (pt + pb >= 32 && r.width >= vw * 0.4)) st.pad.push({ el: el, p: [pt, pr, pb, pl], k: keep(el, ['padding']) });
+      }
+      if (/flex|grid/.test(cs.display)) {
+        var rg = num(cs.rowGap), cg = num(cs.columnGap);
+        if (rg || cg) st.gap.push({ el: el, rg: rg, cg: cg, k: keep(el, ['row-gap', 'column-gap']) });
+      }
+      var mt = num(cs.marginTop), mb = num(cs.marginBottom);
+      if (mt > 0 || mb > 0) st.margin.push({ el: el, mt: mt, mb: mb, k: keep(el, ['margin-top', 'margin-bottom']) });
+      if ((/^(IMG|CANVAS|VIDEO|PICTURE)$/.test(tag) || el.matches('[role="img"]') ||
+          (tag.toLowerCase() === 'svg' && !el.classList.contains('icon') && el.getBoundingClientRect().width >= 48)) && !el.closest(BTN)) {
+        st.visual.push({ el: el, base: cs.scale === 'none' ? 1 : num(cs.scale) || 1, k: keep(el, ['scale']) });
+      }
+      if (el.matches('h1, h2, .display, .accent, [data-accent]')) st.glow.push({ el: el, f: cs.filter === 'none' ? '' : cs.filter, k: keep(el, ['filter']) });
+      var corners = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius];
+      if (corners.some(function (c) { return /px/.test(c) && num(c) > 0; })) st.radius.push({ el: el, c: corners, k: keep(el, ['border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius']) });
+      if (/px$/.test(cs.maxWidth) && num(cs.maxWidth) >= 320) st.width.push({ el: el, mw: num(cs.maxWidth), k: keep(el, ['max-width']) });
+      if (el.matches('.bg-layer, [data-bg], .cursor-glow')) st.bg.push({ el: el, o: num(cs.opacity) || 1, k: keep(el, ['opacity']) });
+      if (cs.animationName && cs.animationName !== 'none' && /spin|rotat/i.test(cs.animationName)) st.spin++;
+    }
+    st.body = { fs: num(getComputedStyle(document.body).fontSize), k: keep(document.body, ['font-size']) };
+    st.sat = [];
+    var kids = isPerSlide ? [root] : Array.prototype.slice.call(document.body.children);
+    kids.forEach(function (c) {
+      if (c.contains(UI) || /^(SCRIPT|STYLE)$/.test(c.tagName)) return;
+      var f = getComputedStyle(c).filter;
+      st.sat.push({ el: c, f: f === 'none' ? '' : f, k: keep(c, ['filter']) });
+    });
+    return st;
+  }
+
+  /* ---------- slider definitions ---------- */
+  function fontApply(cat) {
+    return function (st, m) {
+      st.font.forEach(function (f) {
+        if (f.cat !== cat) return;
+        if (m === 1) { restore(f.el, 'font-size', f.k['font-size']); if (f.p) restore(f.el, 'padding', f.k.padding); return; }
+        setImp(f.el, 'font-size', (f.fs * m).toFixed(2) + 'px');
+        if (f.p) setImp(f.el, 'padding', f.p.map(function (v) { return (v * m).toFixed(1) + 'px'; }).join(' '));
+      });
+      if (cat === 'body') {
+        if (m === 1) restore(document.body, 'font-size', st.body.k['font-size']);
+        else setImp(document.body, 'font-size', (st.body.fs * m).toFixed(2) + 'px');
+      }
+    };
+  }
+  function fontDef(id, label, cat, sec) {
+    return { id: id, label: label, sec: sec, min: 0.4, max: 2, step: 0.02, def: 1, count: function (st) { return cat === 'body' ? 1 : (st.counts[cat] || 0); }, apply: fontApply(cat) };
+  }
+  var anim = { speed: 1, spin: 1, timer: null };
+  function applyAnim() {
+    var list = document.getAnimations ? document.getAnimations() : [];
+    list.forEach(function (a) {
+      var t = a.effect && a.effect.target;
+      if (t && inUI(t)) return;
+      var spin = a.animationName && /spin|rotat/i.test(a.animationName);
+      a.playbackRate = anim.speed * (spin ? anim.spin : 1);
+    });
+    if (window.gsap && window.gsap.globalTimeline) window.gsap.globalTimeline.timeScale(anim.speed);
+    if (anim.speed === 1 && anim.spin === 1) { clearInterval(anim.timer); anim.timer = null; }
+    else if (!anim.timer) anim.timer = setInterval(applyAnim, 400);
+  }
+
+  var DEFS = [
+    fontDef('h1Size', 'H1 / title size', 'h1', 'text'),
+    fontDef('h2Size', 'H2 size', 'h2', 'text'),
+    fontDef('h3Size', 'H3 size', 'h3', 'text'),
+    fontDef('bodySize', 'Body text', 'body', 'text'),
+    fontDef('labelSize', 'Labels / small text', 'label', 'text'),
+
+    { id: 'sectionPadding', label: 'Section padding', sec: 'spacing', min: 0, max: 2.5, step: 0.02, def: 1,
+      count: function (st) { return st.pad.length; },
+      apply: function (st, m) { st.pad.forEach(function (o) { if (m === 1) restore(o.el, 'padding', o.k.padding); else setImp(o.el, 'padding', o.p.map(function (v) { return (v * m).toFixed(1) + 'px'; }).join(' ')); }); } },
+    { id: 'elementGap', label: 'Element gap', sec: 'spacing', min: 0, max: 2.5, step: 0.02, def: 1,
+      count: function (st) { return st.gap.length; },
+      apply: function (st, m) { st.gap.forEach(function (o) { if (m === 1) { restore(o.el, 'row-gap', o.k['row-gap']); restore(o.el, 'column-gap', o.k['column-gap']); } else { setImp(o.el, 'row-gap', (o.rg * m).toFixed(1) + 'px'); setImp(o.el, 'column-gap', (o.cg * m).toFixed(1) + 'px'); } }); } },
+    { id: 'verticalMargins', label: 'Vertical margins', sec: 'spacing', min: 0, max: 2.5, step: 0.02, def: 1,
+      count: function (st) { return st.margin.length; },
+      apply: function (st, m) { st.margin.forEach(function (o) { if (m === 1) { restore(o.el, 'margin-top', o.k['margin-top']); restore(o.el, 'margin-bottom', o.k['margin-bottom']); } else { setImp(o.el, 'margin-top', (o.mt * m).toFixed(1) + 'px'); setImp(o.el, 'margin-bottom', (o.mb * m).toFixed(1) + 'px'); } }); } },
+
+    { id: 'visualScale', label: 'Visual scale', sec: 'visuals', min: 0.5, max: 1.6, step: 0.02, def: 1,
+      count: function (st) { return st.visual.length; },
+      apply: function (st, m) { st.visual.forEach(function (o) { if (m === 1) restore(o.el, 'scale', o.k.scale); else setImp(o.el, 'scale', String(+(o.base * m).toFixed(3))); }); } },
+    { id: 'speed', label: 'Animation speed', sec: 'visuals', min: 0.25, max: 3, step: 0.05, def: 1,
+      count: function () { return 1; },
+      apply: function (st, m) { anim.speed = m; applyAnim(); } },
+    { id: 'glow', label: 'Accent glow', sec: 'visuals', min: 0, max: 2, step: 0.05, def: 1, color: true,
+      count: function (st) { return st.glow.length; },
+      apply: function (st, m, vals) {
+        var hex = (vals && vals.glowColor) || GLOW_DEFAULT, n = parseInt(hex.slice(1), 16);
+        var rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(', ');
+        st.glow.forEach(function (o) {
+          if (m === 1) { restore(o.el, 'filter', o.k.filter); return; }
+          setImp(o.el, 'filter', (o.f ? o.f + ' ' : '') + 'brightness(' + (0.7 + 0.3 * m).toFixed(2) + ') drop-shadow(0 0 ' + (20 * m).toFixed(1) + 'px rgba(' + rgb + ', ' + Math.min(0.4, 0.12 * m).toFixed(3) + '))');
+        });
+      } },
+    { id: 'roundness', label: 'Roundness', sec: 'visuals', min: 0, max: 2.5, step: 0.05, def: 1,
+      count: function (st) { return st.radius.length; },
+      apply: function (st, m) {
+        var props = ['border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius'];
+        st.radius.forEach(function (o) { props.forEach(function (p, i) { if (m === 1 || !/px/.test(o.c[i])) restore(o.el, p, o.k[p]); else setImp(o.el, p, (num(o.c[i]) * m).toFixed(1) + 'px'); }); });
+      } },
+    { id: 'saturation', label: 'Saturation', sec: 'visuals', min: 0, max: 2, step: 0.05, def: 1,
+      count: function () { return 1; },
+      apply: function (st, m) { st.sat.forEach(function (o) { if (m === 1) restore(o.el, 'filter', o.k.filter); else setImp(o.el, 'filter', (o.f ? o.f + ' ' : '') + 'saturate(' + m + ')'); }); } },
+    { id: 'background', label: 'Background layers', sec: 'visuals', min: 0, max: 2, step: 0.05, def: 1,
+      count: function (st) { return st.bg.length; },
+      apply: function (st, m) { st.bg.forEach(function (o) { if (m === 1) restore(o.el, 'opacity', o.k.opacity); else setImp(o.el, 'opacity', Math.min(1, o.o * m).toFixed(3)); }); } },
+
+    fontDef('quoteSize', 'Statement / quote size', 'quote', 'page'),
+    fontDef('statSize', 'Stat & price size', 'stat', 'page'),
+    fontDef('faqSize', 'FAQ question size', 'faq', 'page'),
+    fontDef('buttonSize', 'Button size', 'button', 'page'),
+    fontDef('brandSize', 'Footer brand size', 'brand', 'page'),
+    { id: 'contentWidth', label: 'Content width', sec: 'page', min: 0.6, max: 1.6, step: 0.02, def: 1,
+      count: function (st) { return st.width.length; },
+      apply: function (st, m) { st.width.forEach(function (o) { if (m === 1) restore(o.el, 'max-width', o.k['max-width']); else setImp(o.el, 'max-width', (o.mw * m).toFixed(0) + 'px'); }); } },
+    { id: 'spinSpeed', label: 'Spin speed', sec: 'page', min: 0, max: 4, step: 0.05, def: 1,
+      count: function (st) { return st.spin; },
+      apply: function (st, m) { anim.spin = m; applyAnim(); } }
+  ];
+  var SECTIONS = [['text', 'Text'], ['spacing', 'Spacing'], ['visuals', 'Visuals'], ['page', 'Page']];
+  function defById(id) { for (var i = 0; i < DEFS.length; i++) if (DEFS[i].id === id) return DEFS[i]; return null; }
+
+  /* ---------- state ---------- */
+  var states = {};
+  function state() {
+    var k = key();
+    if (!states[k]) states[k] = { vals: {}, st: scan(rootEl()) };
+    return states[k];
+  }
+  var panel = $('tweak-panel');
+  var openSecs = {};
+  SECTIONS.forEach(function (s) { openSecs[s[0]] = !(s[0] === 'page' && panel.dataset.tweakLevel !== 'max'); });
+
+  /* ---------- render ---------- */
+  var rowsEl = $('tweak-rows');
+  function fmt(v) { return v.toFixed(2) + '×'; }
+  function paint(input, d) { input.style.setProperty('--fill', ((num(input.value) - d.min) / (d.max - d.min) * 100).toFixed(1) + '%'); }
+  function render() {
+    var S = state();
+    rowsEl.innerHTML = '';
+    SECTIONS.forEach(function (sec) {
+      var defs = DEFS.filter(function (d) { return d.sec === sec[0] && d.count(S.st) > 0; });
+      if (!defs.length) return;
+      var box = document.createElement('div');
+      box.className = 'tw-sec' + (openSecs[sec[0]] ? '' : ' closed');
+      var head = document.createElement('button');
+      head.className = 'tw-sec-head';
+      head.innerHTML = '<span>' + sec[1] + '</span><span class="tw-caret">▼</span>';
+      head.addEventListener('click', function () { openSecs[sec[0]] = !openSecs[sec[0]]; box.classList.toggle('closed', !openSecs[sec[0]]); });
+      var rows = document.createElement('div');
+      rows.className = 'tw-rows';
+      defs.forEach(function (d) { rows.appendChild(row(d, S)); });
+      box.appendChild(head); box.appendChild(rows); rowsEl.appendChild(box);
+    });
+    $('tweak-badge').textContent = isPerSlide ? 'Slide ' + String(activeIdx + 1).padStart(2, '0') : 'Page';
+    $('tweak-title').textContent = isPerSlide ? (slides[activeIdx].dataset.title || 'Slide ' + (activeIdx + 1)) : (document.title || location.pathname);
+  }
+  function row(d, S) {
+    var cur = S.vals[d.id] !== undefined ? S.vals[d.id] : d.def;
+    var r = document.createElement('div');
+    r.className = 'tw-row';
+    r.dataset.sliderId = d.id;
+    r.innerHTML = '<div class="tw-row-head"><span class="tw-label"></span><span class="tw-val" title="Click to reset"></span></div><input type="range">';
+    var label = r.querySelector('.tw-label'), val = r.querySelector('.tw-val'), input = r.querySelector('input');
+    label.textContent = d.label;
+    input.min = d.min; input.max = d.max; input.step = d.step; input.value = cur;
+    input.setAttribute('aria-label', d.label);
+    function set(v, quiet) {
+      S.vals[d.id] = v;
+      try { d.apply(S.st, v, S.vals); } catch (e) { console.warn('[tweak]', d.id, e); }
+      val.textContent = fmt(v);
+      label.classList.toggle('dirty', v !== d.def);
+      paint(input, d);
+      if (!quiet) toast(d.label + ' ' + fmt(v));
+    }
+    val.textContent = fmt(cur); label.classList.toggle('dirty', cur !== d.def); paint(input, d);
+    input.addEventListener('input', function () { set(num(input.value)); });
+    val.addEventListener('click', function () { input.value = d.def; set(d.def); });
+    if (d.color) {
+      var c = document.createElement('label');
+      c.className = 'tw-color';
+      c.innerHTML = '<span class="tw-label">Glow colour</span><input type="color" aria-label="Glow colour">';
+      var ci = c.querySelector('input');
+      ci.value = S.vals.glowColor || GLOW_DEFAULT;
+      ci.addEventListener('input', function () {
+        S.vals.glowColor = ci.value;
+        var v = S.vals[d.id] !== undefined ? S.vals[d.id] : d.def;
+        d.apply(S.st, v, S.vals);
+        toast(v === d.def ? 'Move glow off 1× to see colour' : 'Glow ' + ci.value);
+      });
+      r.appendChild(c);
+    }
+    return r;
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl = $('tweak-toast'), toastT = null;
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.style.opacity = '1';
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.style.opacity = '0'; }, 1100);
+  }
+
+  /* ---------- edit model: every change is recorded per element ---------- */
+  var edits = new Map();   // el -> { sel, snip, tag, move, size, text, removed }
+  var undo = [];
+  function selectorFor(el) {
+    var parts = [], cur = el;
+    for (var i = 0; i < 5 && cur && cur !== document.body && cur !== document.documentElement; i++) {
+      if (cur.id && /^[A-Za-z][\w-]*$/.test(cur.id)) { parts.unshift('#' + cur.id); break; }
+      var s = cur.tagName.toLowerCase();
+      var cls = Array.prototype.filter.call(cur.classList, function (c) { return /^[A-Za-z_-][\w-]*$/.test(c); }).slice(0, 2);
+      if (cls.length) s += '.' + cls.join('.');
+      var p = cur.parentElement;
+      if (p) {
+        var same = Array.prototype.filter.call(p.children, function (c) { return c.tagName === cur.tagName; });
+        if (same.length > 1) s += ':nth-of-type(' + (same.indexOf(cur) + 1) + ')';
+      }
+      parts.unshift(s);
+      cur = cur.parentElement;
+    }
+    return parts.join(' > ');
+  }
+  function snippet(el) {
+    if (el.tagName === 'IMG') return 'img alt="' + (el.alt || '') + '" src=' + (el.getAttribute('src') || '').slice(0, 48);
+    return (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+  }
+  function rec(el) {
+    var r = edits.get(el);
+    if (!r) { r = { sel: selectorFor(el), snip: snippet(el), tag: el.tagName.toLowerCase() }; edits.set(el, r); }
+    return r;
+  }
+  function splitTranslate(t) {
+    if (!t || t === 'none') return ['0px', '0px'];
+    var p = t.split(/\s+(?![^(]*\))/);
+    return [p[0] || '0px', p[1] || '0px'];
+  }
+  function setMove(el, dx, dy) {
+    var r = rec(el);
+    if (!r.move) r.move = { dx: 0, dy: 0, base: splitTranslate(getComputedStyle(el).translate), k: keep(el, ['translate']) };
+    r.move.dx = dx; r.move.dy = dy;
+    if (!dx && !dy) { restore(el, 'translate', r.move.k.translate); return; }
+    setImp(el, 'translate', 'calc(' + r.move.base[0] + ' + ' + dx + 'px) calc(' + r.move.base[1] + ' + ' + dy + 'px)');
+  }
+  function setSize(el, w) {
+    var r = rec(el);
+    if (!r.size) r.size = { w0: Math.round(el.getBoundingClientRect().width), w: null, k: keep(el, ['width', 'height']) };
+    r.size.w = w;
+    if (w === null) { restore(el, 'width', r.size.k.width); restore(el, 'height', r.size.k.height); return; }
+    setImp(el, 'width', Math.round(w) + 'px');
+    if (/^(IMG|VIDEO|CANVAS|PICTURE)$/.test(el.tagName) || el instanceof SVGSVGElement) setImp(el, 'height', 'auto');
+  }
+  function removeEl(el) {
+    var r = rec(el);
+    if (r.removed) return;
+    r.removed = keep(el, ['display']);
+    setImp(el, 'display', 'none');
+    undo.push(function () { restore(el, 'display', r.removed.display); r.removed = null; });
+    if (selected === el) select(null);
+    toast('Removed ' + r.tag + ' · Cmd/Ctrl+Z to undo');
+  }
+  function revertEl(el) {
+    var r = edits.get(el);
+    if (!r) return;
+    if (r.move) setMove(el, 0, 0);
+    if (r.size) setSize(el, null);
+    if (r.text) el.innerHTML = r.text.html0;
+    if (r.removed) restore(el, 'display', r.removed.display);
+    edits.delete(el);
+  }
+
+  /* ---------- edit / remove modes ---------- */
+  var mode = 'off', selected = null, hovered = null, editing = null;
+  var hoverBox = $('tw-hover'), selBox = $('tw-sel'), tagEl = $('tw-tag'), tools = $('tw-tools'), handle = $('tw-handle'), banner = $('tw-banner');
+  var modeStyle = $('tweak-mode-style');
+  function setMode(m) {
+    if (editing) endText(true);
+    mode = mode === m ? 'off' : m;
+    $('tweak-edit').classList.toggle('on', mode === 'edit');
+    $('tweak-remove').classList.toggle('on', mode === 'remove');
+    if (mode === 'off') { select(null); hovered = null; }
+    modeStyle.textContent = mode === 'off' ? '' :
+      'body :not(#tweak-ui):not(#tweak-ui *) { cursor: ' + (mode === 'remove' ? 'crosshair' : 'default') + ' !important; user-select: none !important; } [contenteditable="true"] { cursor: text !important; user-select: text !important; }';
+    banner.style.display = mode === 'off' ? 'none' : 'block';
+    banner.textContent = mode === 'edit'
+      ? 'Edit · click select · drag move · double-click text · P parent · Esc exit'
+      : 'Remove · click anything to remove · Cmd/Ctrl+Z undo · Esc exit';
+    if (mode !== 'off') loop();
+    toast(mode === 'off' ? 'Modes off' : mode + ' mode');
+  }
+  function select(el) {
+    selected = el;
+    if (el) loop();
+  }
+  function place(box, r) {
+    box.style.display = 'block';
+    box.style.left = r.left + 'px'; box.style.top = r.top + 'px';
+    box.style.width = r.width + 'px'; box.style.height = r.height + 'px';
+  }
+  var looping = false;
+  function loop() {
+    if (looping) return;
+    looping = true;
+    requestAnimationFrame(function tick() {
+      if (mode === 'off' && !selected) {
+        [hoverBox, selBox, tagEl, tools, handle].forEach(function (b) { b.style.display = 'none'; });
+        looping = false; return;
+      }
+      if (hovered && hovered !== selected && hovered.isConnected && mode !== 'off') {
+        hoverBox.classList.toggle('rm', mode === 'remove');
+        place(hoverBox, hovered.getBoundingClientRect());
+      } else hoverBox.style.display = 'none';
+      if (selected && selected.isConnected && mode === 'edit') {
+        var r = selected.getBoundingClientRect();
+        place(selBox, r);
+        tagEl.style.display = 'block';
+        var cls = Array.prototype.slice.call(selected.classList, 0, 2).join('.');
+        tagEl.textContent = selected.tagName.toLowerCase() + (cls ? '.' + cls : '') + '  ' + Math.round(r.width) + '×' + Math.round(r.height);
+        tagEl.style.left = r.left + 'px';
+        tagEl.style.top = Math.max(0, r.top - 20) + 'px';
+        tools.style.display = 'flex';
+        var tw = tools.offsetWidth;
+        tools.style.left = Math.max(4, Math.min(window.innerWidth - tw - 4, r.right - tw)) + 'px';
+        tools.style.top = (r.bottom + 34 > window.innerHeight ? Math.max(0, r.top - 46) : r.bottom + 8) + 'px';
+        handle.style.display = 'block';
+        handle.style.left = (r.right - 6) + 'px'; handle.style.top = (r.bottom - 6) + 'px';
+      } else { selBox.style.display = 'none'; tagEl.style.display = 'none'; tools.style.display = 'none'; handle.style.display = 'none'; }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* text editing */
+  function beginText(el) {
+    if (!el || !(el.textContent || '').trim()) { toast('No text in this element'); return; }
+    if (editing) endText(true);
+    rec(el);
+    editing = el;
+    editing.__tw = { html0: el.innerHTML, from: el.textContent, k: el.getAttribute('contenteditable') };
+    el.setAttribute('contenteditable', 'true');
+    el.focus();
+    var range = document.createRange(); range.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(range);
+    el.addEventListener('blur', onBlur);
+    el.addEventListener('keydown', onEditKey);
+  }
+  function onBlur() { endText(true); }
+  function onEditKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); endText(true); }
+    else if (e.key === 'Escape') { e.preventDefault(); endText(false); }
+    e.stopPropagation();
+  }
+  function endText(commit) {
+    var el = editing;
+    if (!el) return;
+    editing = null;
+    el.removeEventListener('blur', onBlur);
+    el.removeEventListener('keydown', onEditKey);
+    var info = el.__tw; delete el.__tw;
+    if (info.k === null) el.removeAttribute('contenteditable'); else el.setAttribute('contenteditable', info.k);
+    if (!commit) { el.innerHTML = info.html0; return; }
+    var to = el.textContent;
+    if (to === info.from) return;
+    var r = rec(el);
+    var prev = r.text;
+    r.text = { from: prev ? prev.from : info.from, to: to, html0: prev ? prev.html0 : info.html0 };
+    var htmlBefore = info.html0;
+    undo.push(function () { el.innerHTML = htmlBefore; r.text = prev; });
+    toast('Text changed');
+  }
+
+  /* pointer handling: capture at window so the page's own handlers never see edit-mode clicks */
+  var drag = null;
+  function block(e) {
+    if (mode === 'off') return false;
+    if (inUI(e.target)) return false;
+    if (editing && editing.contains(e.target)) return false;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    return true;
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (mode !== 'off' && !inUI(e.target) && !drag) { hovered = e.target; }
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (drag.kind === 'move') {
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+      drag.moved = true;
+      setMove(drag.el, drag.dx0 + Math.round(dx), drag.dy0 + Math.round(dy));
+    } else if (drag.kind === 'size') {
+      drag.moved = true;
+      setSize(drag.el, Math.max(12, drag.w0 + dx));
+    } else if (drag.kind === 'panel') {
+      panel.style.left = Math.max(0, drag.px + dx) + 'px';
+      panel.style.top = Math.max(0, drag.py + dy) + 'px';
+      panel.style.right = 'auto';
+    }
+  }, true);
+  window.addEventListener('pointerdown', function (e) {
+    if (!block(e)) return;
+    if (mode !== 'edit' || e.button !== 0) return;
+    var el = selected && selected.contains(e.target) ? selected : e.target;
+    var r = edits.get(el);
+    drag = { kind: 'move', el: el, x: e.clientX, y: e.clientY, dx0: r && r.move ? r.move.dx : 0, dy0: r && r.move ? r.move.dy : 0, moved: false, target: e.target };
+  }, true);
+  window.addEventListener('pointerup', function (e) {
+    var d = drag;
+    if (d && (d.kind === 'move' || d.kind === 'size')) {
+      drag = null;
+      if (d.moved) {
+        var el = d.el, r = rec(el);
+        if (d.kind === 'move') {
+          var dx0 = d.dx0, dy0 = d.dy0;
+          undo.push(function () { setMove(el, dx0, dy0); });
+          select(el);
+          toast('Moved ' + r.move.dx + ', ' + r.move.dy);
+        } else {
+          var w0 = d.prevW;
+          undo.push(function () { setSize(el, w0); });
+          toast('Width ' + Math.round(r.size.w) + 'px');
+        }
+      } else if (d.kind === 'move') {
+        select(d.target);
+      }
+    } else if (d && d.kind === 'panel') { drag = null; }
+    block(e);
+  }, true);
+  ['mousedown', 'mouseup', 'touchstart', 'contextmenu'].forEach(function (t) { window.addEventListener(t, block, { capture: true, passive: false }); });
+  window.addEventListener('click', function (e) {
+    if (!block(e)) return;
+    if (mode === 'remove') removeEl(e.target);
+  }, true);
+  window.addEventListener('dblclick', function (e) {
+    if (!block(e)) return;
+    if (mode === 'edit') { select(e.target); beginText(e.target); }
+  }, true);
+  window.addEventListener('submit', function (e) { if (mode !== 'off') { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  handle.addEventListener('pointerdown', function (e) {
+    if (!selected) return;
+    e.preventDefault(); e.stopPropagation();
+    var r = edits.get(selected);
+    drag = { kind: 'size', el: selected, x: e.clientX, y: e.clientY, w0: selected.getBoundingClientRect().width, prevW: r && r.size ? r.size.w : null, moved: false };
+  });
+  $('tweak-head').addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button')) return;
+    var r = panel.getBoundingClientRect();
+    drag = { kind: 'panel', x: e.clientX, y: e.clientY, px: r.left, py: r.top };
+    e.preventDefault();
+  });
+  tools.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || !selected) return;
+    var act = b.dataset.act;
+    if (act === 'parent') parentSel();
+    else if (act === 'text') beginText(selected);
+    else if (act === 'remove') removeEl(selected);
+    else if (act === 'revert') { revertEl(selected); toast('Element reverted'); }
+  });
+  function parentSel() {
+    if (selected && selected.parentElement && selected.parentElement !== document.documentElement) select(selected.parentElement);
+  }
+
+  /* ---------- panel buttons ---------- */
+  var tab = $('tweak-tab');
+  function togglePanel(show) {
+    if (show === undefined) show = panel.hidden;
+    panel.hidden = !show; tab.hidden = show;
+    if (!show && mode !== 'off') setMode(mode);
+  }
+  $('tweak-close').addEventListener('click', function () { togglePanel(false); });
+  tab.addEventListener('click', function () { togglePanel(true); });
+  $('tweak-edit').addEventListener('click', function () { setMode('edit'); });
+  $('tweak-remove').addEventListener('click', function () { setMode('remove'); });
+  $('tweak-reset').addEventListener('click', resetAll);
+  $('tweak-copy').addEventListener('click', copyAll);
+
+  function resetAll() {
+    if (editing) endText(false);
+    Object.keys(states).forEach(function (k) {
+      var S = states[k];
+      Object.keys(S.vals).forEach(function (id) { var d = defById(id); if (d) d.apply(S.st, d.def, {}); });
+      S.vals = {};
+    });
+    Array.from(edits.keys()).reverse().forEach(revertEl);
+    edits.clear(); undo = [];
+    select(null);
+    render();
+    toast('Reset');
+  }
+
+  /* ---------- export ---------- */
+  function payload() {
+    var p = { mode: isPerSlide ? 'slide' : 'page', page: { title: document.title, path: location.pathname }, values: {}, perSlide: {}, edits: [] };
+    Object.keys(states).forEach(function (k) {
+      var S = states[k], dirty = {};
+      Object.keys(S.vals).forEach(function (id) { var d = defById(id); if (d && S.vals[id] !== d.def) dirty[id] = S.vals[id]; });
+      if ('glow' in dirty) dirty.glowColor = S.vals.glowColor || GLOW_DEFAULT;
+      if (!Object.keys(dirty).length) return;
+      if (k === 'page') p.values = dirty;
+      else { var i = parseInt(k.split(':')[1], 10); p.perSlide[slides[i].dataset.title || 'Slide ' + (i + 1)] = dirty; }
+    });
+    edits.forEach(function (r) {
+      var base = { selector: r.sel, tag: r.tag, text: r.snip };
+      if (r.removed) { p.edits.push(Object.assign({ op: 'remove' }, base)); return; }
+      if (r.text) p.edits.push(Object.assign({ op: 'text', from: r.text.from.trim(), to: r.text.to.trim() }, base));
+      if (r.move && (r.move.dx || r.move.dy)) p.edits.push(Object.assign({ op: 'move', dx: r.move.dx, dy: r.move.dy }, base));
+      if (r.size && r.size.w !== null) p.edits.push(Object.assign({ op: 'resize', fromWidth: r.size.w0, width: Math.round(r.size.w) }, base));
+    });
+    return p;
+  }
+  function changeCount(p) { return Object.keys(p.values).filter(function (k) { return k !== 'glowColor'; }).length + Object.keys(p.perSlide).length + p.edits.length; }
+  function payloadText() { return 'BAKE_TWEAK_v2\n' + JSON.stringify(payload(), null, 2); }
+  function copyAll() {
+    var p = payload();
+    if (!changeCount(p)) { toast('Nothing changed yet'); return; }
+    var text = payloadText();
+    var fallback = function () { openBake(); toast('Copy blocked · select the text'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Copied ' + changeCount(p) + ' changes · paste to Claude'); }, fallback);
+    } else fallback();
+  }
+  var modal = $('tweak-bake-modal');
+  function openBake() {
+    var p = payload();
+    if (!changeCount(p)) { toast('Nothing changed yet'); return; }
+    $('tweak-bake-json').textContent = payloadText();
+    $('tweak-bake-summary').textContent = changeCount(p) + ' changes ready. Copy and paste back to Claude; Claude writes them into the source and removes the panel.';
+    modal.classList.add('show');
+  }
+  $('tweak-bake-cancel').addEventListener('click', function () { modal.classList.remove('show'); });
+  $('tweak-bake-copy').addEventListener('click', function () {
+    navigator.clipboard.writeText($('tweak-bake-json').textContent).then(function () { toast('Copied · paste to Claude'); }, function () { toast('Copy blocked · select the text'); });
+  });
+  $('tweak-bake-download').addEventListener('click', function () {
+    // The live DOM already carries every change as inline style, so the clone is the baked page.
+    // Pattern is built by concatenation so this script holds no literal comment tokens.
+    var rx = new RegExp('<!' + '--\\s*TWEAK:START[\\s\\S]*?<!' + '--\\s*TWEAK:END\\s*--' + '>');
+    var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace(rx, '');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = (location.pathname.split('/').pop() || 'page.html').replace(/\.html$/, '') + '-baked.html';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+    toast('Downloaded ' + a.download);
+  });
+
+  /* ---------- keyboard ---------- */
+  window.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (editing || (t && t.matches && t.matches('input, textarea, select, [contenteditable="true"]') && !inUI(t))) return;
+    if (t && inUI(t) && t.matches('input') && /^arrow|^home$|^end$|^page/i.test(e.key)) return;
+    var k = e.key.toLowerCase(), mod = e.metaKey || e.ctrlKey;
+    var handled = true;
+    if (mod && k === 'z') { var u = undo.pop(); if (u) { u(); toast('Undone'); } else toast('Nothing to undo'); }
+    else if (mod || e.altKey) handled = false;
+    else if (k === 't') togglePanel();
+    else if (k === 'e') setMode('edit');
+    else if (k === 'x') setMode('remove');
+    else if (k === 'r') resetAll();
+    else if (k === 'c') copyAll();
+    else if (k === 'b') openBake();
+    else if (k === 'escape') { if (modal.classList.contains('show')) modal.classList.remove('show'); else if (selected) select(null); else if (mode !== 'off') setMode(mode); else handled = false; }
+    else if (mode === 'edit' && selected && (k === 'delete' || k === 'backspace')) removeEl(selected);
+    else if (mode === 'edit' && selected && k === 'p') parentSel();
+    else if (mode === 'edit' && selected && /^arrow/.test(k)) {
+      var step = e.shiftKey ? 10 : 1, r = edits.get(selected), dx = r && r.move ? r.move.dx : 0, dy = r && r.move ? r.move.dy : 0, el = selected;
+      var ox = dx, oy = dy;
+      if (k === 'arrowleft') dx -= step; else if (k === 'arrowright') dx += step; else if (k === 'arrowup') dy -= step; else dy += step;
+      setMove(el, dx, dy);
+      undo.push(function () { setMove(el, ox, oy); });
+    } else handled = false;
+    if (handled) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  /* ---------- per-slide tracking ---------- */
+  if (isPerSlide) {
+    var obs = new IntersectionObserver(function (entries) {
+      var best = null;
+      entries.forEach(function (en) { if (en.isIntersecting && en.intersectionRatio > 0.55) { var i = slides.indexOf(en.target); if (i !== -1) best = i; } });
+      if (best !== null && best !== activeIdx) { activeIdx = best; render(); }
+    }, { threshold: [0, 0.55, 0.9] });
+    slides.forEach(function (s) { obs.observe(s); });
+  }
+
+  render();
+  toast('Tweak ready');
+})();
+</script>
+</div>
+<!-- TWEAK:END -->
